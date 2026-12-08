@@ -1,0 +1,19 @@
+{
+  "source_kind": "network",
+  "stop_reason": "frame_limit",
+  "processed_frames": 45,
+  "skipped_live_frames": 660,
+  "nominal_source_fps": 25.0,
+  "wall_fps": 1.45,
+  "detections": 45,
+  "nonempty_reads": 45,
+  "scene_resets": 27,
+  "timed_frames": 40,
+  "pipeline_fps": 1.43,
+  "mean_ms": 699.81,
+  "p50_ms": 553.47,
+  "p95_ms": 1309.11,
+  "stddev_ms": 300.24,
+  "percentile_window": 40,
+  "protocol": "localhost MJPEG, paced at 25 fps, three scenes replayed in one-second segments"
+}

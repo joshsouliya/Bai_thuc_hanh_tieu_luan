@@ -1,0 +1,18 @@
+{
+  "source_kind": "network",
+  "stop_reason": "frame_limit",
+  "processed_frames": 45,
+  "skipped_live_frames": 0,
+  "nominal_source_fps": 25.0,
+  "wall_fps": 19.62,
+  "detections": 45,
+  "nonempty_reads": 45,
+  "scene_resets": 1,
+  "timed_frames": 40,
+  "pipeline_fps": 38.63,
+  "mean_ms": 25.89,
+  "p50_ms": 15.1,
+  "p95_ms": 49.05,
+  "stddev_ms": 15.48,
+  "percentile_window": 40
+}

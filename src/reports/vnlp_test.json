@@ -1,0 +1,116 @@
+{
+  "images": 300,
+  "iou_threshold": 0.5,
+  "warmup_frames": 10,
+  "predicted_boxes": 323,
+  "unmatched_predictions": 32,
+  "detection_precision": 0.900929,
+  "rectified_predictions": 295,
+  "overall": {
+    "plates": 300,
+    "detected": 291,
+    "exact": 263,
+    "layout_correct": 288,
+    "joint_correct": 263,
+    "detection_recall": 0.97,
+    "exact_match": 0.876667,
+    "layout_accuracy": 0.96,
+    "joint_accuracy": 0.876667,
+    "ocr_exact_on_detected": 0.90378,
+    "cer": 0.047794
+  },
+  "by_layout": {
+    "1": {
+      "plates": 100,
+      "detected": 96,
+      "exact": 90,
+      "layout_correct": 96,
+      "joint_correct": 90,
+      "detection_recall": 0.96,
+      "exact_match": 0.9,
+      "layout_accuracy": 0.96,
+      "joint_accuracy": 0.9,
+      "ocr_exact_on_detected": 0.9375,
+      "cer": 0.049367
+    },
+    "2": {
+      "plates": 200,
+      "detected": 195,
+      "exact": 173,
+      "layout_correct": 192,
+      "joint_correct": 173,
+      "detection_recall": 0.975,
+      "exact_match": 0.865,
+      "layout_accuracy": 0.96,
+      "joint_accuracy": 0.865,
+      "ocr_exact_on_detected": 0.887179,
+      "cer": 0.047045
+    }
+  },
+  "by_subset": {
+    "one_row": {
+      "plates": 100,
+      "detected": 96,
+      "exact": 90,
+      "layout_correct": 96,
+      "joint_correct": 90,
+      "detection_recall": 0.96,
+      "exact_match": 0.9,
+      "layout_accuracy": 0.96,
+      "joint_accuracy": 0.9,
+      "ocr_exact_on_detected": 0.9375,
+      "cer": 0.049367
+    },
+    "two_rows": {
+      "plates": 100,
+      "detected": 96,
+      "exact": 90,
+      "layout_correct": 93,
+      "joint_correct": 90,
+      "detection_recall": 0.96,
+      "exact_match": 0.9,
+      "layout_accuracy": 0.93,
+      "joint_accuracy": 0.9,
+      "ocr_exact_on_detected": 0.9375,
+      "cer": 0.059569
+    },
+    "two_rows_label_xe_may": {
+      "plates": 100,
+      "detected": 99,
+      "exact": 83,
+      "layout_correct": 99,
+      "joint_correct": 83,
+      "detection_recall": 0.99,
+      "exact_match": 0.83,
+      "layout_accuracy": 0.99,
+      "joint_accuracy": 0.83,
+      "ocr_exact_on_detected": 0.838384,
+      "cer": 0.035673
+    }
+  },
+  "performance": {
+    "timed_frames": 300,
+    "pipeline_fps": 17.5,
+    "mean_ms": 57.13,
+    "p50_ms": 44.36,
+    "p95_ms": 119.58,
+    "stddev_ms": 37.41,
+    "percentile_window": 300
+  },
+  "runtime": {
+    "platform": "Windows-10-10.0.19045-SP0",
+    "python": "3.10.11",
+    "opencv": "4.12.0",
+    "onnxruntime": "1.23.2",
+    "provider": "CPUExecutionProvider"
+  },
+  "detector_sha256": "563ca2e33d0b705dd81da022643a5a099fe875946478813f05d42449f5a4eb0d",
+  "ocr_sha256": "c8f9b6f4d541991132f0971a4fbe879b79f226bb40174a385407e6be09099e6a",
+  "annotation_sha256": "3548153cfca5a9876788be709e82b64c03a13e71d8246e9774d0f5cb77b6f0d6",
+  "threshold": 0.32,
+  "threads": 3,
+  "detector_input": [
+    320,
+    320
+  ]
+}

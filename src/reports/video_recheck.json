@@ -1,0 +1,65 @@
+{
+  "benchmark": "15 VNLP test images, 50 consecutive frames per image, 1280x720 at 25 fps",
+  "runtime": {
+    "platform": "Windows-10-10.0.19045-SP0",
+    "python": "3.10.11",
+    "opencv": "4.12.0",
+    "onnxruntime": "1.23.2",
+    "provider": "CPUExecutionProvider"
+  },
+  "threads": 3,
+  "detector_sha256": "563ca2e33d0b705dd81da022643a5a099fe875946478813f05d42449f5a4eb0d",
+  "ocr_sha256": "c8f9b6f4d541991132f0971a4fbe879b79f226bb40174a385407e6be09099e6a",
+  "input_video_sha256": "4939be55d4b650e6eb8ccac0fd4925c1d7501d7a1525fb7a101716b62ca85a8f",
+  "runs": [
+    {
+      "source_kind": "video",
+      "stop_reason": "end_of_file",
+      "processed_frames": 750,
+      "skipped_live_frames": 0,
+      "nominal_source_fps": 25.0,
+      "wall_fps": 3.07,
+      "detections": 700,
+      "nonempty_reads": 700,
+      "scene_resets": 14,
+      "timed_frames": 745,
+      "pipeline_fps": 3.67,
+      "mean_ms": 272.49,
+      "p50_ms": 141.42,
+      "p95_ms": 777.39,
+      "stddev_ms": 234.44,
+      "percentile_window": 745
+    },
+    {
+      "source_kind": "video",
+      "stop_reason": "end_of_file",
+      "processed_frames": 750,
+      "skipped_live_frames": 0,
+      "nominal_source_fps": 25.0,
+      "wall_fps": 3.22,
+      "detections": 700,
+      "nonempty_reads": 700,
+      "scene_resets": 14,
+      "timed_frames": 745,
+      "pipeline_fps": 3.86,
+      "mean_ms": 259.38,
+      "p50_ms": 127.31,
+      "p95_ms": 698.05,
+      "stddev_ms": 223.2,
+      "percentile_window": 745
+    }
+  ],
+  "checks": {
+    "decodable_output_frames_per_run": [
+      750,
+      750
+    ],
+    "identical_frame_jsonl": true,
+    "scene_resets_per_run": [
+      14,
+      14
+    ],
+    "adjacent_same_track_reads": 686,
+    "adjacent_same_track_text_switches": 0
+  }
+}

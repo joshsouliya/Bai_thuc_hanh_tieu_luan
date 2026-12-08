@@ -1,0 +1,18 @@
+{
+  "source_kind": "video",
+  "stop_reason": "end_of_file",
+  "processed_frames": 750,
+  "skipped_live_frames": 0,
+  "nominal_source_fps": 25.0,
+  "wall_fps": 27.22,
+  "detections": 700,
+  "nonempty_reads": 700,
+  "scene_resets": 14,
+  "timed_frames": 745,
+  "pipeline_fps": 33.55,
+  "mean_ms": 29.81,
+  "p50_ms": 15.6,
+  "p95_ms": 67.73,
+  "stddev_ms": 24.85,
+  "percentile_window": 745
+}

@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="vi">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nhận dạng biển số xe</title>
+<style>
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  :root { color-scheme: light; --ink: #202020; --muted: #4c4c4c; --line: #bdbdbd; --action: #006880; }
+  body { min-height: 100vh; margin: 0; background: #fff; color: var(--ink); font: 1rem/1.5 "Segoe UI", system-ui, sans-serif; }
+  main { width: min(100% - 24px, 1040px); margin: clamp(12px, 4vw, 40px) auto; background: #efefef; border: 1px solid #777; }
+  h1 { margin: 0; padding: 9px 12px; background: #dedede; border-bottom: 1px solid var(--line); text-align: center; font-size: 1rem; font-weight: 600; }
+  .grid { display: grid; grid-template-columns: minmax(210px, 1fr) minmax(0, 2.25fr); gap: 14px; align-items: start; padding: 12px; }
+  section { min-width: 0; }
+  h2 { margin: 0 0 8px; font-size: .9375rem; font-weight: 600; }
+  .controls { padding: 10px; border: 1px solid var(--line); }
+  .source-tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); min-width: 0; margin: 0 0 12px; padding: 0; border: 1px solid var(--line); background: #f7f7f7; }
+  .visually-hidden, .source-tabs input { position: absolute; width: 1px; height: 1px; margin: 0; clip-path: inset(50%); overflow: hidden; }
+  .source-tabs label { padding: 5px 2px; text-align: center; font-size: .875rem; color: var(--muted); cursor: pointer; }
+  .source-tabs label + label { border-left: 1px solid var(--line); }
+  .source-tabs label:has(input:checked) { background: #dce9ec; color: #173a44; font-weight: 600; }
+  .source-tabs label:has(input:focus-visible) { outline: 2px solid var(--action); outline-offset: 2px; z-index: 1; }
+  .source-tabs:disabled label { cursor: default; }
+  #file-picker { display: block; font-weight: 600; }
+  #photo { display: block; width: 100%; margin-top: 5px; font: inherit; font-size: .875rem; font-weight: 400; }
+  #photo::file-selector-button { padding: 4px 7px; margin-right: 6px; font: inherit; cursor: pointer; }
+  small { display: block; margin-top: 8px; color: var(--muted); font-size: .875rem; font-weight: 400; }
+  button { margin-top: 12px; width: 100%; min-height: 32px; padding: 4px 8px; border: 1px solid #a0a0a0; background: #fafafa; color: var(--ink); font: inherit; font-size: .875rem; cursor: pointer; }
+  button:not(:disabled):hover { background: #e4eef0; border-color: var(--action); }
+  button:disabled { color: #646464; background: #e9e9e9; cursor: default; }
+  :focus-visible { outline: 2px solid var(--action); outline-offset: 3px; }
+  img, video { display: block; width: 100%; max-height: 500px; object-fit: contain; background: #e5e5e5; }
+  video { margin-top: 10px; }
+  .result-area:not(:has(img:not([hidden]))) { min-height: clamp(170px, 37vw, 360px); display: grid; place-items: center; text-align: center; border: 1px solid var(--line); background: #e7e7e7; padding: 12px; }
+  #status { color: var(--muted); margin: 0; font-size: .9375rem; }
+  .result-area:has(img:not([hidden])) #status { margin-bottom: 10px; }
+  #plates { padding: 0; margin: 12px 0 0; list-style: none; }
+  #plates:empty { display: none; }
+  #plates li { padding: 7px 0; overflow-wrap: anywhere; }
+  #plates li + li { border-top: 1px solid var(--line); }
+  .plate-label { display: block; color: var(--muted); font-size: .875rem; }
+  .plate-number { font-size: 1.3rem; }
+  @media (max-width: 540px) {
+    .grid { grid-template-columns: 1fr; }
+  }
+</style>
+<main>
+  <header><h1>Nhận dạng biển số xe</h1></header>
+  <div class="grid">
+    <section aria-labelledby="upload-title">
+      <div class="controls">
+        <h2 id="upload-title">Nguồn nhận dạng</h2>
+        <form id="upload">
+          <fieldset id="source-tabs" class="source-tabs">
+            <legend class="visually-hidden">Loại nguồn</legend>
+            <label><input type="radio" name="source" value="image" checked>Ảnh</label>
+            <label><input type="radio" name="source" value="video">Video</label>
+            <label><input type="radio" name="source" value="camera">Webcam</label>
+          </fieldset>
+          <label id="file-picker">
+            <span id="file-title">Chọn ảnh xe</span>
+            <input id="photo" type="file" accept=".jpg,.jpeg,.png,.webp" required>
+            <small id="file-hint">JPG, PNG hoặc WebP · Tối đa 10 MB</small>
+          </label>
+          <button id="start">Nhận dạng biển số</button>
+          <button id="stop" type="button" hidden>Dừng</button>
+        </form>
+        <video id="preview" muted playsinline aria-label="Xem nguồn video" hidden></video>
+      </div>
+      <ul id="plates" aria-label="Biển số đọc được"></ul>
+    </section>
+    <section aria-labelledby="result-title">
+      <h2 id="result-title">Kết quả</h2>
+      <div class="result-area">
+        <p id="status" role="status">Chưa có kết quả nhận dạng.</p>
+        <img id="result" alt="Ảnh đã đánh dấu vị trí biển số" hidden>
+      </div>
+    </section>
+  </div>
+</main>
+<script>
+  const form = document.querySelector('#upload');
+  const photo = document.querySelector('#photo');
+  const source = document.querySelector('#source-tabs');
+  const picker = document.querySelector('#file-picker');
+  const start = document.querySelector('#start');
+  const stop = document.querySelector('#stop');
+  const preview = document.querySelector('#preview');
+  const status = document.querySelector('#status');
+  const result = document.querySelector('#result');
+  const plates = document.querySelector('#plates');
+  const canvas = document.createElement('canvas');
+  const drawing = canvas.getContext('2d');
+  let active;
+
+  function selectedSource() {
+    return form.elements.namedItem('source').value;
+  }
+
+  function clearResult(message) {
+    result.hidden = true;
+    result.removeAttribute('src');
+    plates.replaceChildren();
+    status.textContent = message;
+  }
+
+  source.addEventListener('change', () => {
+    const mode = selectedSource();
+    const camera = mode === 'camera';
+    const video = mode === 'video';
+    picker.hidden = camera;
+    photo.required = !camera;
+    photo.value = '';
+    photo.accept = video ? 'video/*' : '.jpg,.jpeg,.png,.webp';
+    document.querySelector('#file-title').textContent = video ? 'Chọn video' : 'Chọn ảnh xe';
+    document.querySelector('#file-hint').textContent = video
+      ? 'Tệp video tối đa 250 MB. Hệ thống đọc khoảng 3 khung hình mỗi giây video.'
+      : 'JPG, PNG hoặc WebP · Tối đa 10 MB';
+    start.textContent = camera ? 'Mở webcam' : 'Nhận dạng biển số';
+    clearResult(camera ? 'Cho phép trình duyệt truy cập camera khi được hỏi.' : 'Chọn tệp để bắt đầu.');
+  });
+
+  photo.addEventListener('change', () => clearResult('Bấm nhận dạng để xử lý tệp đã chọn.'));
+
+  function releasePreview() {
+    preview.pause();
+    preview.srcObject?.getTracks().forEach(track => track.stop());
+    preview.srcObject = null;
+    preview.removeAttribute('src');
+    preview.load();
+    preview.hidden = true;
+  }
+
+  function finish(message) {
+    active?.abort();
+    active = undefined;
+    releasePreview();
+    photo.disabled = source.disabled = start.disabled = false;
+    stop.hidden = true;
+    if (message) status.textContent = message;
+  }
+
+  stop.addEventListener('click', () => finish('Đã dừng. Kết quả gần nhất vẫn hiển thị.'));
+  window.addEventListener('pagehide', () => finish());
+
+  async function recognize(body, signal) {
+    const response = await fetch('/recognize', { method: 'POST', body, signal });
+    const data = await response.json();
+    if (!response.ok) throw new Error(data.error, { cause: 'recognition' });
+    signal.throwIfAborted();
+    display(data);
+  }
+
+  function display(data) {
+    status.textContent = data.plates.length
+      ? `Phát hiện ${data.plates.length} biển số trong ảnh đang hiển thị.`
+      : 'Không phát hiện biển số trong ảnh đang hiển thị.';
+    result.src = data.image;
+    result.hidden = false;
+    plates.replaceChildren();
+    for (const [index, plate] of data.plates.entries()) {
+      const row = document.createElement('li');
+      const label = document.createElement('span');
+      label.className = 'plate-label';
+      label.textContent = `Biển ${index + 1}`;
+      const number = document.createElement('strong');
+      number.className = 'plate-number';
+      number.textContent = plate.text || 'Không đọc được ký tự';
+      row.append(label, number);
+      plates.append(row);
+    }
+  }
+
+  async function recognizeFile(file, signal) {
+    const response = await fetch('/video', { method: 'POST', body: file, signal });
+    if (!response.ok) {
+      const data = await response.json();
+      throw new Error(data.error, { cause: 'recognition' });
+    }
+    let pending = '';
+    for await (const chunk of response.body.pipeThrough(new TextDecoderStream())) {
+      pending += chunk;
+      const lines = pending.split('\n');
+      pending = lines.pop();
+      for (const line of lines) {
+        const item = JSON.parse(line);
+        if (item.done) return;
+        display(item);
+      }
+    }
+    throw new Error('Video stream ended unexpectedly');
+  }
+
+  async function recognizeCamera(signal) {
+      if (!navigator.mediaDevices?.getUserMedia) {
+        throw new Error('Hãy mở trang localhost trong Chrome hoặc Edge để dùng webcam.', { cause: 'recognition' });
+      }
+      const stream = await navigator.mediaDevices.getUserMedia({ video: true, audio: false });
+      if (signal.aborted) {
+        stream.getTracks().forEach(track => track.stop());
+        return;
+      }
+      preview.srcObject = stream;
+    preview.hidden = false;
+    await preview.play();
+    while (!signal.aborted && !preview.ended) {
+      if (preview.error) throw new Error('Video playback failed');
+      if (preview.readyState >= HTMLMediaElement.HAVE_CURRENT_DATA && preview.videoWidth) {
+        const scale = Math.min(1, 1280 / Math.max(preview.videoWidth, preview.videoHeight));
+        canvas.width = Math.max(1, Math.round(preview.videoWidth * scale));
+        canvas.height = Math.max(1, Math.round(preview.videoHeight * scale));
+        drawing.drawImage(preview, 0, 0, canvas.width, canvas.height);
+        const frame = await new Promise(resolve => canvas.toBlob(resolve, 'image/jpeg', 0.88));
+        signal.throwIfAborted();
+        if (frame) await recognize(frame, signal);
+      }
+      await new Promise(resolve => setTimeout(resolve, 300));
+    }
+  }
+
+  form.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    const mode = selectedSource();
+    const file = photo.files[0];
+    if (mode !== 'camera' && !file) return;
+    const limit = mode === 'video' ? 250 : 10;
+    if (file && file.size > limit * 1024 * 1024) {
+      clearResult(`Tệp vượt quá ${limit} MB. Hãy chọn tệp nhỏ hơn.`);
+      return;
+    }
+    clearResult('Đang nhận dạng…');
+    const controller = new AbortController();
+    active = controller;
+    photo.disabled = source.disabled = start.disabled = true;
+    stop.hidden = mode === 'image';
+    try {
+      if (mode === 'image') {
+        await recognize(file, controller.signal);
+      } else if (mode === 'video') {
+        await recognizeFile(file, controller.signal);
+        if (active === controller) {
+          status.textContent = 'Video đã kết thúc. Kết quả gần nhất vẫn hiển thị.';
+        }
+      } else {
+        await recognizeCamera(controller.signal);
+      }
+    } catch (error) {
+      if (active !== controller) return;
+      if (error.name === 'NotAllowedError' && mode === 'camera') {
+        status.textContent = 'Trình duyệt chưa được cấp quyền dùng webcam.';
+      } else if (error.name === 'NotFoundError' && mode === 'camera') {
+        status.textContent = 'Không tìm thấy webcam.';
+      } else if (error.cause === 'recognition') {
+        status.textContent = error.message;
+      } else {
+        status.textContent = 'Không thể xử lý nguồn đã chọn. Hãy kiểm tra nguồn và thử lại.';
+      }
+    } finally {
+      if (active === controller) finish();
+    }
+  });
+</script>
+</html>

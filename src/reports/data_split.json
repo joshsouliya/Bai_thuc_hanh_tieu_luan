@@ -1,0 +1,18 @@
+{
+  "shared_identities": 0,
+  "byte_identical_images_across_splits": 0,
+  "splits": {
+    "vnlp_train_clean": {
+      "images": 660,
+      "annotations_sha256": "2cd764071286308d01f0b795733a8dc05c3b07666ffdf97acf5a63c6763c600a"
+    },
+    "vnlp_val": {
+      "images": 135,
+      "annotations_sha256": "d9e99bef0c2d0baa342176aed880bc8985dba134eb9e440ae1aaf25a9ed44b7e"
+    },
+    "vnlp_test": {
+      "images": 300,
+      "annotations_sha256": "3548153cfca5a9876788be709e82b64c03a13e71d8246e9774d0f5cb77b6f0d6"
+    }
+  }
+}

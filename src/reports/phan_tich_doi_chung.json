@@ -1,0 +1,87 @@
+{
+  "prediction_sha256": "f58a2a3099efb03a149c77010ee7f487788c020fe430929c61885766c29741a5",
+  "detector_sha256": "563ca2e33d0b705dd81da022643a5a099fe875946478813f05d42449f5a4eb0d",
+  "ocr_sha256": "c8f9b6f4d541991132f0971a4fbe879b79f226bb40174a385407e6be09099e6a",
+  "protocol": "Same 300 VNLP test images. Call ALPR.recognize on the annotated box, using unchanged OCR, geometry and layout rules. No annotated text or layout enters inference.",
+  "counts": {
+    "overall": {
+      "total": 300,
+      "matched": 291,
+      "exact": 263,
+      "bad_layout_among_matched": 3,
+      "right_layout_wrong_text": 25,
+      "oracle_exact": 269,
+      "oracle_layout_correct": 296,
+      "recoveries": 17,
+      "recoveries_from_unmatched": 5,
+      "regressions": 11,
+      "oracle_edit_distance": 56
+    },
+    "one_row": {
+      "total": 100,
+      "matched": 96,
+      "exact": 90,
+      "bad_layout_among_matched": 0,
+      "right_layout_wrong_text": 6,
+      "oracle_exact": 96,
+      "oracle_layout_correct": 98,
+      "recoveries": 6,
+      "recoveries_from_unmatched": 2,
+      "regressions": 0,
+      "oracle_edit_distance": 10
+    },
+    "two_rows": {
+      "total": 100,
+      "matched": 96,
+      "exact": 90,
+      "bad_layout_among_matched": 3,
+      "right_layout_wrong_text": 3,
+      "oracle_exact": 96,
+      "oracle_layout_correct": 98,
+      "recoveries": 6,
+      "recoveries_from_unmatched": 3,
+      "regressions": 0,
+      "oracle_edit_distance": 11
+    },
+    "two_rows_label_xe_may": {
+      "total": 100,
+      "matched": 99,
+      "exact": 83,
+      "bad_layout_among_matched": 0,
+      "right_layout_wrong_text": 16,
+      "oracle_exact": 77,
+      "oracle_layout_correct": 100,
+      "recoveries": 5,
+      "recoveries_from_unmatched": 0,
+      "regressions": 11,
+      "oracle_edit_distance": 35
+    }
+  },
+  "by_gt_box_area_fraction": {
+    "at_least_10_percent": {
+      "total": 50,
+      "matched": 49,
+      "exact": 46
+    },
+    "under_2_5_percent": {
+      "total": 94,
+      "matched": 87,
+      "exact": 84
+    },
+    "2_5_to_10_percent": {
+      "total": 156,
+      "matched": 155,
+      "exact": 133
+    }
+  },
+  "by_matched_ocr_confidence": {
+    "at_least_0_95": {
+      "count": 235,
+      "wrong_text": 6
+    },
+    "under_0_95": {
+      "count": 56,
+      "wrong_text": 22
+    }
+  }
+}
